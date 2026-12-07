@@ -41,21 +41,19 @@ draw_coefs <- function(ks, ylim, cap, ci_lwd, pt_cex, ols_cex, xat) {
   mtext(if (is.language(cap)) as.expression(cap) else cap, side = 1, line = 3.1, cex = 0.95, col = COL$lab)
 }
 draw6 <- function() {
-  layout(matrix(c(1, 1, 2, 3), 2, byrow = TRUE), heights = c(1, 1))
+  layout(matrix(1:2, 1, byrow = TRUE))
   par(mar = c(4.5, 4.3, 0.6, 0.9), oma = c(0, 0, 1.9, 0), family = "sans")
-  yr_all <- range(c(lo_hs, hi_hs, b_ols, theta0)); yr_all <- yr_all + c(-0.04, 0.06) * diff(yr_all)
-  draw_coefs(1:J, yr_all, sprintf("(a)  All %d coefficients", J), 0.6, 0.35, 0.30, c(1, seq(100, J, 100)))
   zoom <- 1:60; yz <- range(c(lo_hs[zoom], hi_hs[zoom], b_ols[zoom], theta0[zoom])); yz <- yz + c(-0.06, 0.06) * diff(yz)
-  draw_coefs(zoom, yz, "(b)  First 60 coefficients", 1.0, 0.55, 0.55, c(1, seq(10, 60, 10)))
+  draw_coefs(zoom, yz, "(a)  First 60 coefficients", 1.0, 0.55, 0.55, c(1, seq(10, 60, 10)))
   td <- 21:120                                                                   # tail detail: 100 coefficients, intervals readable
-  yt <- max(abs(c(b_ols[td], lo_hs[td], hi_hs[td]))) * c(-1.08, 1.25)
-  draw_coefs(td, yt, quote("(c)  Tail detail, " * italic(k) == 21 * ", ..., 120 (true value 0.001)"), 1.0, 0.50, 0.55, c(21, seq(40, 120, 20)))
-  u <- par("usr"); lab <- sprintf("max |estimate| over all %d tail coefficients:  HS %.4f,  OLS %.4f", length(tail), max(abs(hs_mean[tail])), max(abs(b_ols[tail])))
-  text(u[1] + 0.02 * diff(u[1:2]), u[4] - 0.05 * diff(u[3:4]), lab, adj = c(0, 0.5), cex = 0.72, col = "#333333")
+  yt <- max(abs(c(b_ols[td], lo_hs[td], hi_hs[td]))) * c(-1.08, 1.45)
+  draw_coefs(td, yt, quote("(b)  Tail detail, " * italic(k) == 21 * ", ..., 120 (true value 0.001)"), 1.0, 0.50, 0.55, c(21, seq(40, 120, 20)))
+  u <- par("usr"); lab <- sprintf("max |estimate| over all %d tail coefficients:\nHS %.4f,  OLS %.4f", length(tail), max(abs(hs_mean[tail])), max(abs(b_ols[tail])))
+  text(u[1] + 0.02 * diff(u[1:2]), u[4] - 0.07 * diff(u[3:4]), lab, adj = c(0, 0.5), cex = 0.72, col = "#333333")
   par(fig = c(0, 1, 0, 1), oma = c(0, 0, 0, 0), mar = c(0, 0, 0, 0), new = TRUE); plot.new()
-  legend("top", horiz = TRUE, bty = "n", inset = 0.005, cex = 0.85, text.col = COL$lab, col = c(COL$truth, COL$hs, adjustcolor(COL$alt, 0.6)),
+  legend("top", horiz = TRUE, bty = "n", inset = 0.005, cex = 0.8, text.col = COL$lab, col = c(COL$truth, COL$hs, adjustcolor(COL$alt, 0.6)),
          lwd = c(NA, 1.2, NA), pch = c(1, 16, 16), pt.cex = c(1.0, 0.8, 0.8), x.intersp = 0.6,
          legend = c("True coefficient", "Horseshoe posterior mean and 95% interval", "OLS"))
 }
-files <- save_figure("coef_recovery", 9.0, 7.2, draw6, file.path(here, "figures"))
+files <- save_figure("coef_recovery", 9.0, 3.9, draw6, file.path(here, "figures"))
 cat("Wrote", files, sep = "\n")

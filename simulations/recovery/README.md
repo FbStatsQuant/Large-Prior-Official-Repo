@@ -44,7 +44,7 @@ Running the scripts creates `results/` (or `quick_results/`) and `figures/` next
 
 - `coefficients.csv`: one row per coefficient. `k`, the true `theta0`; the Horseshoe posterior mean `hs_mean`, median `hs_median`, standard deviation `hs_sd`, 95% interval `hs_lo95`, `hs_hi95`, batch-means effective sample size `hs_ess` and local scale estimate `lambda_hat`; OLS `ols` with standard error `ols_se_t` and 95% t-interval `ols_lo95_t`, `ols_hi95_t`, and the known-σ interval `ols_lo95_z`, `ols_hi95_z`.
 - `summary.txt`: the settings and seeds, then the numbers of Section 3.1 in plain words: ℓ₂ errors on the twenty large coefficients, on the tail and on all; the design-point MSE (×10³); the largest and mean absolute estimate on the tail; how many of the twenty and of the 980 tail intervals contain the truth, and how many tail intervals contain zero; mean interval widths; the smallest effective sample size over the twenty large coefficients; the effective sample size of log τ; the estimate of τ; the Gram check max|XᵀX − nI|/n; the sampler seconds; and the R session.
-- `figures/coef_recovery.pdf` and `.png`: Figure 1. Panel (a) shows all 1000 coefficients, (b) the first 60, and (c) the tail detail k = 21, …, 120; the annotation in (c) covers all 980 tail coefficients.
+- `figures/coef_recovery.pdf` and `.png`: Figure 1. Panel (a) shows the first 60 coefficients and (b) the tail detail k = 21, …, 120; the annotation in (b) covers all 980 tail coefficients.
 
 Because XᵀX = nI, the squared ℓ₂ coefficient error equals the design-point MSE; the script checks this.
 
